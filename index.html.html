@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Leyendas del Purgatorio · TBC Armor Theorycraft</title>
+  <style>
+    :root{
+      --bg:#0b0611;--bg2:#12081d;--panel:#170d25;--panel2:#231238;--panel3:#2d1847;
+      --text:#f8f2ff;--muted:#ceb9e6;--border:#5b2c88;--accent:#b24cff;--accent3:#d59cff;
+      --good:#c8ff91;--warn:#ffd36e;--bad:#ff8baf;--input:#12091d;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:radial-gradient(1000px 600px at 10% -5%,rgba(178,76,255,.22),transparent 60%),
+                 radial-gradient(1200px 800px at 100% 0%,rgba(127,41,218,.18),transparent 50%),
+                 linear-gradient(180deg,var(--bg2),var(--bg));
+      color:var(--text);line-height:1.45;min-height:100vh;
+    }
+    .wrap{max-width:1320px;margin:0 auto;padding:24px 16px 56px}
+    .hero{display:grid;grid-template-columns:88px 1fr;gap:18px;align-items:center;margin-bottom:18px}
+    .hero img{width:88px;height:88px;object-fit:contain;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(213,156,255,.18);box-shadow:0 10px 35px rgba(0,0,0,.28)}
+    .heroTop{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+    .brand{color:var(--accent3);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.82rem;margin-bottom:6px}
+    h1{margin:0 0 8px;font-size:clamp(1.8rem,2.8vw,2.9rem);letter-spacing:-.03em}
+    h2{margin:0 0 12px;font-size:1.08rem}
+    .sub{color:var(--muted);margin:0;max-width:1000px}
+    .langBox{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(213,156,255,.16);border-radius:999px;background:rgba(255,255,255,.035)}
+    .langBox label{margin:0;color:var(--muted);font-size:.84rem}
+    .langBox select{width:auto;min-width:130px;border-radius:999px;padding:8px 10px}
+    .topActions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+    .starBtn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:900;border:1px solid rgba(213,156,255,.25);border-radius:999px;padding:10px 13px;background:linear-gradient(180deg,rgba(178,76,255,.38),rgba(127,41,218,.28));box-shadow:0 0 0 1px rgba(255,255,255,.05) inset,0 10px 30px rgba(178,76,255,.14)}
+    .starBtn:hover{filter:brightness(1.12);box-shadow:0 0 0 3px rgba(178,76,255,.16),0 10px 30px rgba(178,76,255,.2)}
+    .starHint{font-size:.78rem;color:var(--muted);text-align:right;margin-top:5px}
+    .layout{display:grid;grid-template-columns:1fr;gap:16px}
+    @media(min-width:980px){.layout{grid-template-columns:430px 1fr}}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012)),var(--panel);border:1px solid rgba(213,156,255,.12);border-radius:18px;padding:16px;box-shadow:0 18px 60px rgba(0,0,0,.32)}
+    .section{margin-top:16px;padding-top:16px;border-top:1px solid rgba(213,156,255,.12)}
+    label{display:block;margin-bottom:6px;color:var(--muted);font-size:.92rem}
+    select,input[type=number]{width:100%;background:var(--input);color:var(--text);border:1px solid rgba(213,156,255,.18);border-radius:12px;padding:11px 12px;outline:none;font-size:.98rem}
+    select:focus,input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(178,76,255,.16)}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .control{margin-bottom:12px}
+    .option{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.028);border:1px solid rgba(213,156,255,.12);border-radius:12px;padding:10px 11px;margin-bottom:8px}
+    .option input{transform:scale(1.08);accent-color:var(--accent)}
+    .hint{font-size:.85rem;color:var(--muted)}
+    .stackbox{background:rgba(255,255,255,.025);border:1px solid rgba(213,156,255,.12);border-radius:14px;padding:12px;margin-bottom:10px}
+    .badge{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 10px;background:rgba(178,76,255,.12);border:1px solid rgba(213,156,255,.18);color:#f6ecff;font-size:.85rem;margin:6px 6px 0 0}
+    .pillrow{display:flex;flex-wrap:wrap;gap:8px}
+    .pill{border:1px solid rgba(213,156,255,.16);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02)),var(--panel3);color:var(--text);border-radius:999px;padding:9px 12px;cursor:pointer;font-weight:700}
+    .pill:hover{filter:brightness(1.08);box-shadow:0 0 0 3px rgba(178,76,255,.12)}
+    .boss-preview{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:14px}
+    @media(min-width:720px){.boss-preview{grid-template-columns:310px 1fr}}
+    .boss-art-wrap{position:relative;min-height:308px;border-radius:20px;overflow:hidden;border:1px solid rgba(213,156,255,.14);background:linear-gradient(180deg,rgba(178,76,255,.1),rgba(255,255,255,.02)),var(--panel2);box-shadow:0 16px 50px rgba(0,0,0,.32)}
+    .boss-art-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+    .corner{position:absolute;top:12px;right:12px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:white;background:rgba(0,0,0,.35);padding:7px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px)}
+    .boss-meta{display:grid;gap:12px;align-content:start}
+    .meta-box{padding:12px 14px;background:rgba(255,255,255,.025);border:1px solid rgba(213,156,255,.12);border-radius:14px}
+    .meta-title{color:var(--muted);font-size:.84rem;margin-bottom:4px}
+    .meta-value{font-size:1.1rem;font-weight:800}
+    .split{display:grid;grid-template-columns:1fr;gap:14px}
+    @media(min-width:760px){.split{grid-template-columns:1fr 1fr}}
+    .results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    @media(min-width:700px){.results{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .metric{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015)),var(--panel2);border:1px solid rgba(213,156,255,.12);border-radius:16px;padding:14px;min-height:116px}
+    .metric .label{color:var(--muted);font-size:.84rem;margin-bottom:6px}
+    .metric .value{font-size:1.48rem;font-weight:900;letter-spacing:-.03em}
+    .metric .subv{font-size:.83rem;color:var(--muted);margin-top:5px}
+    .good{color:var(--good)}
+    .notice{padding:12px 14px;border:1px solid rgba(213,156,255,.18);background:rgba(178,76,255,.08);border-radius:14px;margin-bottom:14px;color:#f1e5ff}
+    .formula{background:rgba(11,6,17,.85);border:1px solid rgba(213,156,255,.12);border-radius:14px;padding:13px;color:#f1e7ff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem;overflow-x:auto;line-height:1.6}
+    table{width:100%;border-collapse:collapse;font-size:.92rem}
+    th,td{padding:10px 8px;border-bottom:1px solid rgba(213,156,255,.1);text-align:left}
+    th{position:sticky;top:0;background:var(--panel);color:var(--muted);font-weight:700}
+    .tablewrap{max-height:420px;overflow:auto;border:1px solid rgba(213,156,255,.12);border-radius:14px}
+    tbody tr:hover{background:rgba(255,255,255,.025)}
+    .footer-note{margin-top:14px;color:var(--muted);font-size:.88rem}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <img src="data:image/png;base64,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" alt="Leyendas del Purgatorio logo">
+    <div>
+      <div class="heroTop">
+        <div>
+          <div class="brand">Leyendas del Purgatorio</div>
+          <h1>TBC Armor Theorycraft</h1>
+        </div>
+        <div class="topActions">
+          <div>
+            <a class="starBtn" id="starRepoBtn" href="#" target="_blank" rel="noopener noreferrer">⭐ Star GitHub</a>
+            <div class="starHint" id="starHint">Abre el repo para dejar una estrella</div>
+          </div>
+          <div class="langBox">
+            <label id="langLabel" for="lang">Idioma</label>
+            <select id="lang">
+              <option value="es">Español</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <p class="sub" id="heroSub"></p>
+    </div>
+  </div>
+
+  <div class="layout">
+    <section>
+      <div class="card">
+        <h2 id="configTitle"></h2>
+        <div class="control">
+          <label id="bossPresetLabel" for="boss"></label>
+          <select id="boss"></select>
+        </div>
+        <div class="row">
+          <div class="control"><label id="baseArmorLabel" for="baseArmor"></label><input id="baseArmor" type="number" min="0" step="1" value="7700"></div>
+          <div class="control"><label id="levelLabel" for="level"></label><input id="level" type="number" min="60" max="73" step="1" value="70"></div>
+        </div>
+
+        <div class="section">
+          <h2 id="armorDebuffsTitle"></h2>
+          <div class="stackbox">
+            <div class="row">
+              <div class="control"><label id="sunderLabel" for="sunderStacks"></label><select id="sunderStacks"></select></div>
+              <div class="control"><label id="exposeLabel" for="exposeMode"></label><select id="exposeMode"></select></div>
+            </div>
+            <div class="hint" id="stackHint"></div>
+            <div id="mainDebuffInfo"></div>
+          </div>
+          <label class="option"><input id="cor" type="checkbox" checked><span id="corLabel"></span></label>
+          <label class="option"><input id="ff" type="checkbox" checked><span id="ffLabel"></span></label>
+          <label class="option"><input id="anni" type="checkbox"><span id="anniLabel"></span></label>
+          <div class="control"><label id="customDebuffLabel" for="customDebuff"></label><input id="customDebuff" type="number" min="0" step="1" value="0"></div>
+        </div>
+
+        <div class="section">
+          <h2 id="personalArpTitle"></h2>
+          <div class="row">
+            <div class="control"><label id="gearArpLabel" for="gearArp"></label><input id="gearArp" type="number" min="0" step="1" value="0"></div>
+            <div class="control"><label id="procArpLabel" for="procArp"></label><input id="procArp" type="number" min="0" step="1" value="0"></div>
+          </div>
+          <label class="option"><input id="executioner" type="checkbox"><span id="executionerLabel"></span></label>
+          <label class="option"><input id="wsc" type="checkbox"><span id="wscLabel"></span></label>
+          <div class="control"><label id="dpsLabel" for="dps"></label><input id="dps" type="number" min="0" step="1" value="1000"></div>
+          <div class="pillrow">
+            <button class="pill" data-arp="100">+100 ArP</button><button class="pill" data-arp="250">+250 ArP</button><button class="pill" data-arp="500">+500 ArP</button>
+            <button class="pill" data-arp="840">+840 ArP</button><button class="pill" data-arp="1000">+1000 ArP</button><button class="pill" id="resetArp" type="button"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <div class="boss-preview">
+          <div class="boss-art-wrap"><img id="bossArt" alt="Boss card"><div class="corner" id="phaseTag">—</div></div>
+          <div class="boss-meta">
+            <div class="meta-box"><div class="meta-title" id="bossMetaLabel"></div><div class="meta-value" id="bossName">—</div></div>
+            <div class="split">
+              <div class="meta-box"><div class="meta-title" id="raidMetaLabel"></div><div class="meta-value" id="bossRaid">—</div></div>
+              <div class="meta-box"><div class="meta-title" id="armorMetaLabel"></div><div class="meta-value" id="bossArmorMeta">—</div></div>
+            </div>
+            <div class="meta-box"><div class="meta-title" id="activeDebuffsLabel"></div><div id="activeBadges"></div></div>
+          </div>
+        </div>
+
+        <h2 id="resultTitle"></h2>
+        <div class="notice" id="capNotice">—</div>
+        <div class="results">
+          <div class="metric"><div class="label" id="raidArmorMetricLabel"></div><div class="value" id="raidArmor">—</div><div class="subv" id="raidMit">—</div></div>
+          <div class="metric"><div class="label" id="finalArmorMetricLabel"></div><div class="value" id="finalArmor">—</div><div class="subv" id="finalMit">—</div></div>
+          <div class="metric"><div class="label" id="personalGainMetricLabel"></div><div class="value good" id="personalGain">—</div><div class="subv" id="personalGainSub"></div></div>
+          <div class="metric"><div class="label" id="newDpsMetricLabel"></div><div class="value good" id="newDps">—</div><div class="subv" id="dpsDelta">—</div></div>
+        </div>
+
+        <div class="section results">
+          <div class="metric"><div class="label" id="raidGainMetricLabel"></div><div class="value" id="raidGain">—</div><div class="subv" id="raidGainSub"></div></div>
+          <div class="metric"><div class="label" id="totalGainMetricLabel"></div><div class="value" id="totalGain">—</div><div class="subv" id="totalGainSub"></div></div>
+          <div class="metric"><div class="label" id="usefulArpMetricLabel"></div><div class="value" id="usefulArp">—</div><div class="subv" id="wastedArp">—</div></div>
+          <div class="metric"><div class="label" id="arpToCapMetricLabel"></div><div class="value" id="arpToCap">—</div><div class="subv" id="arpToCapSub"></div></div>
+        </div>
+
+        <div class="section"><h2 id="mathTitle"></h2><div class="formula" id="mathDetail">—</div></div>
+
+        <div class="section">
+          <h2 id="bossTableTitle"></h2>
+          <div class="tablewrap"><table><thead><tr><th id="thPhase"></th><th id="thRaid"></th><th id="thBoss"></th><th id="thArmor"></th><th id="thBaseMit"></th></tr></thead><tbody id="bossTable"></tbody></table></div>
+          <p class="footer-note" id="footerNote"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+const I18N = {
+  es: {
+    locale:'es-ES', langLabel:'Idioma',
+    heroSub:'Calculadora funcional para bosses de TBC Classic/Anniversary con estética morada inspirada en tu logo. Base por defecto: atacante nivel 70. Incluye Sunder, Expose, CoR de brujo, Faerie Fire, Annihilator y tu ArP personal para ver cuánto daño ganas.',
+    configTitle:'Configuración', bossPresetLabel:'Boss preset', baseArmorLabel:'Armadura base', levelLabel:'Nivel atacante',
+    armorDebuffsTitle:'Debuffs de armadura', sunderLabel:'Sunder Armor', exposeLabel:'Expose Armor',
+    stackHint:'En TBC, Sunder y Expose no apilan entre sí. Puedes activar ambos para verlo, pero el cálculo usa automáticamente el valor más alto como debuff principal efectivo. CoR, Faerie Fire y Annihilator sí se suman aparte.',
+    corLabel:'Curse of Recklessness (CoR / CoR de brujo): -800', ffLabel:'Faerie Fire: -610', anniLabel:'Annihilator 3 stacks: -600', customDebuffLabel:'Otro debuff manual',
+    personalArpTitle:'Tu penetración de armadura / ignore armor', gearArpLabel:'ArP fija de gear/armas', procArpLabel:'ArP media / proc manual',
+    executionerLabel:'Executioner activo: -840', wscLabel:'Warp-Spring Coil activo: -1000', dpsLabel:'Tu DPS actual con esos debuffs de raid, pero sin tu ArP personal',
+    bossMetaLabel:'Boss', raidMetaLabel:'Raid', armorMetaLabel:'Armor base', activeDebuffsLabel:'Debuffs activos',
+    resultTitle:'Resultado', raidArmorMetricLabel:'Armor tras debuffs raid', finalArmorMetricLabel:'Armor final para ti',
+    personalGainMetricLabel:'Daño ganado por ArP personal', personalGainSub:'solo gear/procs/Executioner/WSC; no incluye debuffs',
+    newDpsMetricLabel:'DPS estimado nuevo', raidGainMetricLabel:'Daño ganado por debuffs activos', raidGainSub:'Sunder/Expose + CoR + FF + Annihilator',
+    totalGainMetricLabel:'Ganancia total', totalGainSub:'de sin debuffs a setup completo',
+    usefulArpMetricLabel:'ArP personal útil', arpToCapMetricLabel:'ArP para cap personal', arpToCapSub:'hasta llevar tu objetivo a 0 armor',
+    mathTitle:'Detalle matemático', bossTableTitle:'Tabla de bosses usada', footerNote:'La tarjeta visual del boss va integrada en el HTML. Puedes subir este archivo como index.html a GitHub Pages.',
+    thPhase:'Fase', thRaid:'Raid', thBoss:'Boss', thArmor:'Armor', thBaseMit:'Mitigación base', resetArp:'Reset ArP', starBtn:'⭐ Dar estrella', starHint:'Abre el repo en GitHub para dejar una estrella',
+    sunderOptions:['0 stacks','1 stack (-520)','2 stacks (-1040)','3 stacks (-1560)','4 stacks (-2080)','5 stacks (-2600)'],
+    exposeOptions:['Sin Expose','Expose normal (-2050)','Improved Expose (-3075)'],
+    phase2:'Fase 2', phase3:'Fase 3', mitigation:'mitigación', damage:'daño', noSunderExpose:'Sin Sunder / Expose',
+    sunderSource:'Sunder', stacks:'stacks', exposeArmor:'Expose Armor', improvedExpose:'Improved Expose Armor',
+    mainDebuffEffective:'Debuff principal efectivo', selectedSunder:'Sunder seleccionado', selectedExpose:'Expose seleccionado',
+    noArmorDebuffs:'Sin debuffs de armor', noPersonalArp:'Sin ArP personal', gearWeapons:'Gear/armas', manualProc:'Proc manual', manualExtra:'Extra manual',
+    dpsDelta:'+{delta} DPS si tu base eran {base}', wastedPersonal:'{value} ArP personal desperdiciada',
+    noticeNoArp:'Tienes 0 ArP personal, por eso “Daño ganado por ArP personal” marca +0,00%. Tus debuffs activos sí aumentan el daño: mira “Daño ganado por debuffs activos”, ahora mismo {gain}.',
+    noticeUseful:'Todo tu ArP personal está siendo útil. La ganancia de debuffs y la ganancia de ArP personal se muestran por separado.',
+    noticeOvercap:'Estás sobrecapado: {value} de tu ArP personal ya no aporta daño porque el boss llega a 0 armor para ti.',
+    noticeZeroArmor:'Este boss tiene 0 armor base: los debuffs de armadura y el ArP no aumentan tu daño físico.',
+    noticeRaidZero:'Los debuffs de raid ya llevan al boss a 0 armor. Cualquier ArP personal adicional queda desperdiciada.',
+    noticeNoStack:' Ojo: Sunder y Expose no apilan; el cálculo está usando {source}.',
+    math:[
+      'K nivel {level} = 467,5 × {level} − 22167,5 = {k}',
+      'Mitigación = armor / (armor + K)',
+      'Armor base: {base}',
+      'Sunder elegido: {stacks} stacks = {sunder}',
+      'Expose elegido: {expose}',
+      'Debuff principal efectivo (por no stackear): {mainSource} = {mainRed}',
+      'Otros debuffs de raid: {extra}',
+      'Reducción total de raid: {raidRed} → armor tras raid = max(0, {base} − {raidRed}) = {raidArmor}',
+      'ArP personal total: {personal} → armor final = max(0, {raidArmor} − {personal}) = {finalArmor}',
+      'Daño sin debuffs: {dmgBase} del daño físico bruto',
+      'Daño con debuffs raid: {dmgRaid} del daño físico bruto',
+      'Daño final para ti: {dmgFinal} del daño físico bruto',
+      'Ganancia por tu ArP = ({dmgFinalN} / {dmgRaidN} − 1) = {personalGain}',
+      'Ganancia total = ({dmgFinalN} / {dmgBaseN} − 1) = {totalGain}',
+      'Reducción total desperdiciada contra armor base: {wastedTotal}'
+    ]
+  },
+  en: {
+    locale:'en-US', langLabel:'Language',
+    heroSub:'Functional TBC Classic/Anniversary boss calculator with a purple Leyendas del Purgatorio style. Default basis: level 70 attacker. Includes Sunder, Expose, Warlock CoR, Faerie Fire, Annihilator and your personal ArP to show how much damage you gain.',
+    configTitle:'Configuration', bossPresetLabel:'Boss preset', baseArmorLabel:'Base armor', levelLabel:'Attacker level',
+    armorDebuffsTitle:'Armor debuffs', sunderLabel:'Sunder Armor', exposeLabel:'Expose Armor',
+    stackHint:'In TBC, Sunder and Expose do not stack with each other. You can enable both to compare them, but the calculation automatically uses the highest value as the effective main debuff. CoR, Faerie Fire and Annihilator are added separately.',
+    corLabel:'Curse of Recklessness (Warlock CoR): -800', ffLabel:'Faerie Fire: -610', anniLabel:'Annihilator 3 stacks: -600', customDebuffLabel:'Other manual debuff',
+    personalArpTitle:'Your armor penetration / ignore armor', gearArpLabel:'Flat ArP from gear/weapons', procArpLabel:'Average/manual proc ArP',
+    executionerLabel:'Executioner active: -840', wscLabel:'Warp-Spring Coil active: -1000', dpsLabel:'Your current DPS with those raid debuffs, but without your personal ArP',
+    bossMetaLabel:'Boss', raidMetaLabel:'Raid', armorMetaLabel:'Base armor', activeDebuffsLabel:'Active debuffs',
+    resultTitle:'Result', raidArmorMetricLabel:'Armor after raid debuffs', finalArmorMetricLabel:'Final armor for you',
+    personalGainMetricLabel:'Damage gained from personal ArP', personalGainSub:'gear/procs/Executioner/WSC only; debuffs not included',
+    newDpsMetricLabel:'Estimated new DPS', raidGainMetricLabel:'Damage gained from active debuffs', raidGainSub:'Sunder/Expose + CoR + FF + Annihilator',
+    totalGainMetricLabel:'Total gain', totalGainSub:'from no debuffs to full setup',
+    usefulArpMetricLabel:'Useful personal ArP', arpToCapMetricLabel:'Personal ArP to cap', arpToCapSub:'until your target reaches 0 armor',
+    mathTitle:'Math details', bossTableTitle:'Boss table used', footerNote:'The boss visual card is embedded in the HTML. You can upload this file as index.html to GitHub Pages.',
+    thPhase:'Phase', thRaid:'Raid', thBoss:'Boss', thArmor:'Armor', thBaseMit:'Base mitigation', resetArp:'Reset ArP', starBtn:'⭐ Star repo', starHint:'Open the GitHub repo to leave a star',
+    sunderOptions:['0 stacks','1 stack (-520)','2 stacks (-1040)','3 stacks (-1560)','4 stacks (-2080)','5 stacks (-2600)'],
+    exposeOptions:['No Expose','Normal Expose (-2050)','Improved Expose (-3075)'],
+    phase2:'Phase 2', phase3:'Phase 3', mitigation:'mitigation', damage:'damage', noSunderExpose:'No Sunder / Expose',
+    sunderSource:'Sunder', stacks:'stacks', exposeArmor:'Expose Armor', improvedExpose:'Improved Expose Armor',
+    mainDebuffEffective:'Effective main debuff', selectedSunder:'Selected Sunder', selectedExpose:'Selected Expose',
+    noArmorDebuffs:'No armor debuffs', noPersonalArp:'No personal ArP', gearWeapons:'Gear/weapons', manualProc:'Manual proc', manualExtra:'Manual extra',
+    dpsDelta:'+{delta} DPS if your baseline was {base}', wastedPersonal:'{value} personal ArP wasted',
+    noticeNoArp:'You have 0 personal ArP, so “Damage gained from personal ArP” shows +0.00%. Your active debuffs do increase damage: check “Damage gained from active debuffs”, currently {gain}.',
+    noticeUseful:'All your personal ArP is useful. Debuff gain and personal ArP gain are shown separately.',
+    noticeOvercap:'You are over cap: {value} of your personal ArP no longer adds damage because the boss reaches 0 armor for you.',
+    noticeZeroArmor:'This boss has 0 base armor: armor debuffs and ArP do not increase your physical damage.',
+    noticeRaidZero:'Raid debuffs already bring the boss to 0 armor. Any additional personal ArP is wasted.',
+    noticeNoStack:' Warning: Sunder and Expose do not stack; the calculation is using {source}.',
+    math:[
+      'Level {level} K = 467.5 × {level} − 22167.5 = {k}',
+      'Mitigation = armor / (armor + K)',
+      'Base armor: {base}',
+      'Selected Sunder: {stacks} stacks = {sunder}',
+      'Selected Expose: {expose}',
+      'Effective main debuff because they do not stack: {mainSource} = {mainRed}',
+      'Other raid debuffs: {extra}',
+      'Total raid reduction: {raidRed} → armor after raid = max(0, {base} − {raidRed}) = {raidArmor}',
+      'Total personal ArP: {personal} → final armor = max(0, {raidArmor} − {personal}) = {finalArmor}',
+      'Damage with no debuffs: {dmgBase} of raw physical damage',
+      'Damage with raid debuffs: {dmgRaid} of raw physical damage',
+      'Final damage for you: {dmgFinal} of raw physical damage',
+      'Gain from your ArP = ({dmgFinalN} / {dmgRaidN} − 1) = {personalGain}',
+      'Total gain = ({dmgFinalN} / {dmgBaseN} − 1) = {totalGain}',
+      'Total reduction wasted against base armor: {wastedTotal}'
+    ]
+  }
+};
+
+let lang = localStorage.getItem('ldpArmorLang') || 'es';
+const bosses = [
+  {phase:'phase2',raid:'Serpentshrine Cavern',name:'Hydross the Unstable',armor:7700},
+  {phase:'phase2',raid:'Serpentshrine Cavern',name:'The Lurker Below',armor:7700},
+  {phase:'phase2',raid:'Serpentshrine Cavern',name:'Leotheras the Blind',armor:7700},
+  {phase:'phase2',raid:'Serpentshrine Cavern',name:'Fathom-Lord Karathress',armor:6200},
+  {phase:'phase2',raid:'Serpentshrine Cavern',name:'Morogrim Tidewalker',armor:7700},
+  {phase:'phase2',raid:'Serpentshrine Cavern',name:'Lady Vashj',armor:6200},
+  {phase:'phase2',raid:'Tempest Keep / The Eye',name:"Al'ar",armor:7700},
+  {phase:'phase2',raid:'Tempest Keep / The Eye',name:'Void Reaver',armor:8800},
+  {phase:'phase2',raid:'Tempest Keep / The Eye',name:'High Astromancer Solarian',armor:6200},
+  {phase:'phase2',raid:'Tempest Keep / The Eye',name:"Kael'thas Sunstrider",armor:6200},
+  {phase:'phase3',raid:'Hyjal Summit',name:'Rage Winterchill',armor:6200},
+  {phase:'phase3',raid:'Hyjal Summit',name:'Anetheron',armor:6200},
+  {phase:'phase3',raid:'Hyjal Summit',name:"Kaz'rogal",armor:6200},
+  {phase:'phase3',raid:'Hyjal Summit',name:'Azgalor',armor:6200},
+  {phase:'phase3',raid:'Hyjal Summit',name:'Archimonde',armor:6200},
+  {phase:'phase3',raid:'Black Temple',name:"High Warlord Naj'entus",armor:7700},
+  {phase:'phase3',raid:'Black Temple',name:'Supremus',armor:7700},
+  {phase:'phase3',raid:'Black Temple',name:'Shade of Akama',armor:7700},
+  {phase:'phase3',raid:'Black Temple',name:'Teron Gorefiend',armor:6200},
+  {phase:'phase3',raid:'Black Temple',name:'Gurtogg Bloodboil',armor:7700},
+  {phase:'phase3',raid:'Black Temple',name:'Reliquary - Essence of Suffering',armor:0},
+  {phase:'phase3',raid:'Black Temple',name:'Reliquary - Essence of Desire',armor:7700},
+  {phase:'phase3',raid:'Black Temple',name:'Reliquary - Essence of Anger',armor:7700},
+  {phase:'phase3',raid:'Black Temple',name:'Mother Shahraz',armor:6200},
+  {phase:'phase3',raid:'Black Temple',name:'Illidari Council - Gathios the Shatterer',armor:6200},
+  {phase:'phase3',raid:'Black Temple',name:'Illidan Stormrage',armor:7700}
+];
+
+const $=id=>document.getElementById(id);
+const T=key=>I18N[lang][key] ?? I18N.es[key] ?? key;
+const TR=(s,vars={})=>String(s).replace(/\{(\w+)\}/g,(_,k)=>vars[k] ?? '');
+const fmt=n=>Number.isFinite(n)?Math.round(n).toLocaleString(T('locale')):'—';
+const fixed=(n,d=4)=>Number.isFinite(n)?n.toFixed(d).replace('.',lang==='es'?',':'.'):'—';
+const pct=n=>Number.isFinite(n)?(n*100).toFixed(2).replace('.',lang==='es'?',':'.')+'%':'—';
+const signedPct=n=>Number.isFinite(n)?(n>=0?'+':'')+(n*100).toFixed(2).replace('.',lang==='es'?',':'.')+'%':'—';
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+function kForLevel(level){return 467.5*level-22167.5}
+function mitigation(armor,level){armor=Math.max(0,armor);if(armor<=0)return 0;return Math.min(.75,armor/(armor+kForLevel(level)))}
+function damageMult(armor,level){return 1-mitigation(armor,level)}
+function num(id){return Math.max(0,Number($(id).value||0))}
+function currentBoss(){return bosses[Number($('boss').value||0)]||bosses[0]}
+function phaseName(b){return T(b.phase)}
+
+function buildStatic(){
+  const ids=['langLabel','heroSub','configTitle','bossPresetLabel','baseArmorLabel','levelLabel','armorDebuffsTitle','sunderLabel','exposeLabel','stackHint','corLabel','ffLabel','anniLabel','customDebuffLabel','personalArpTitle','gearArpLabel','procArpLabel','executionerLabel','wscLabel','dpsLabel','bossMetaLabel','raidMetaLabel','armorMetaLabel','activeDebuffsLabel','resultTitle','raidArmorMetricLabel','finalArmorMetricLabel','personalGainMetricLabel','personalGainSub','newDpsMetricLabel','raidGainMetricLabel','raidGainSub','totalGainMetricLabel','totalGainSub','usefulArpMetricLabel','arpToCapMetricLabel','arpToCapSub','mathTitle','bossTableTitle','footerNote','thPhase','thRaid','thBoss','thArmor','thBaseMit'];
+  ids.forEach(id=>{$(id).textContent=T(id)});
+  $('resetArp').textContent=T('resetArp'); $('starRepoBtn').textContent=T('starBtn'); $('starHint').textContent=T('starHint'); updateStarButton();
+  document.documentElement.lang=lang;
+  buildSunderOptions();
+  buildExposeOptions();
+  buildBossOptions();
+  renderBossTable();
+}
+
+function buildSunderOptions(){
+  const selected=$('sunderStacks').value||'5';
+  $('sunderStacks').innerHTML='';
+  T('sunderOptions').forEach((label,i)=>{
+    const opt=document.createElement('option'); opt.value=String(i); opt.textContent=label; $('sunderStacks').appendChild(opt);
+  });
+  $('sunderStacks').value=selected;
+}
+function buildExposeOptions(){
+  const selected=$('exposeMode').value||'0', vals=['0','2050','3075'];
+  $('exposeMode').innerHTML='';
+  T('exposeOptions').forEach((label,i)=>{
+    const opt=document.createElement('option'); opt.value=vals[i]; opt.textContent=label; $('exposeMode').appendChild(opt);
+  });
+  $('exposeMode').value=selected;
+}
+function buildBossOptions(){
+  const selected=$('boss').value||'0';
+  $('boss').innerHTML='';
+  bosses.forEach((b,i)=>{
+    const opt=document.createElement('option');
+    opt.value=String(i);
+    opt.textContent=`${phaseName(b)} — ${b.raid} — ${b.name} (${fmt(b.armor)})`;
+    $('boss').appendChild(opt);
+  });
+  $('boss').value=selected;
+}
+function renderBossTable(){
+  $('bossTable').innerHTML='';
+  bosses.forEach(b=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${phaseName(b)}</td><td>${b.raid}</td><td>${b.name}</td><td>${fmt(b.armor)}</td><td>${pct(mitigation(b.armor,70))}</td>`;
+    $('bossTable').appendChild(tr);
+  });
+}
+
+function computeDebuffs(){
+  const sunderStacks=Number($('sunderStacks').value||0), sunderRed=sunderStacks*520, exposeRed=Number($('exposeMode').value||0);
+  let mainRed=0, mainSource=T('noSunderExpose');
+  if(sunderRed>0||exposeRed>0){
+    if(sunderRed>=exposeRed){mainRed=sunderRed;mainSource=sunderRed>0?`${T('sunderSource')} (${sunderStacks} ${T('stacks')})`:T('noSunderExpose')}
+    if(exposeRed>sunderRed){mainRed=exposeRed;mainSource=exposeRed===3075?T('improvedExpose'):T('exposeArmor')}
+  }
+  let extra=0, active=[];
+  if(mainRed>0)active.push(`${mainSource}: -${mainRed}`);
+  if($('cor').checked){extra+=800;active.push('CoR: -800')}
+  if($('ff').checked){extra+=610;active.push('Faerie Fire: -610')}
+  if($('anni').checked){extra+=600;active.push('Annihilator: -600')}
+  const custom=num('customDebuff'); if(custom>0){extra+=custom;active.push(`${T('manualExtra')}: -${custom}`)}
+  return {sunderStacks,sunderRed,exposeRed,mainRed,mainSource,extra,total:mainRed+extra,active};
+}
+
+function personalArp(){
+  let total=num('gearArp')+num('procArp'), active=[], gear=num('gearArp'), proc=num('procArp');
+  if(gear>0)active.push(`${T('gearWeapons')}: -${gear}`);
+  if(proc>0)active.push(`${T('manualProc')}: -${proc}`);
+  if($('executioner').checked){total+=840;active.push('Executioner: -840')}
+  if($('wsc').checked){total+=1000;active.push('Warp-Spring Coil: -1000')}
+  return {total,active};
+}
+
+function initials(name){return name.replace(/[^A-Za-zÀ-ÿ' -]/g,' ').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('')||'B'}
+function makeBossArt(b){
+  const init=initials(b.name), safeName=esc(b.name), safeRaid=esc(b.raid), safePhase=esc(phaseName(b));
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720">
+    <defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#13081f"/><stop offset="100%" stop-color="#31124b"/></linearGradient><radialGradient id="glow" cx="50%" cy="38%" r="52%"><stop offset="0%" stop-color="#d59cff" stop-opacity=".95"/><stop offset="45%" stop-color="#a33cff" stop-opacity=".45"/><stop offset="100%" stop-color="#12081d" stop-opacity="0"/></radialGradient><linearGradient id="ring" x1="0" x2="1"><stop offset="0%" stop-color="#f4e2ff"/><stop offset="100%" stop-color="#9b36ff"/></linearGradient></defs>
+    <rect width="720" height="720" rx="40" fill="url(#bg)"/><circle cx="360" cy="250" r="170" fill="url(#glow)"/><circle cx="360" cy="250" r="130" fill="#1a0d2a" stroke="url(#ring)" stroke-width="10"/>
+    <path d="M360 122c56 0 101 45 101 101 0 32-15 61-38 80 36 14 61 49 61 91v20H236v-20c0-42 25-77 61-91-23-19-38-48-38-80 0-56 45-101 101-101z" fill="#0f0718" opacity=".92"/>
+    <text x="360" y="300" text-anchor="middle" font-family="Inter, Arial" font-size="92" font-weight="900" fill="#fff">${init}</text>
+    <text x="360" y="520" text-anchor="middle" font-family="Inter, Arial" font-size="24" font-weight="700" fill="#f4e8ff">${safeName}</text>
+    <text x="360" y="560" text-anchor="middle" font-family="Inter, Arial" font-size="18" fill="#d8b8ff">${safeRaid}</text>
+    <g transform="translate(110,615)"><rect x="0" y="0" width="500" height="50" rx="25" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.14)"/><text x="250" y="32" text-anchor="middle" font-family="Inter, Arial" font-size="18" fill="#fff">${safePhase} · Armor: ${b.armor}</text></g>
+  </svg>`;
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+
+function updateBossMeta(b){
+  $('bossName').textContent=b.name; $('bossRaid').textContent=b.raid; $('bossArmorMeta').textContent=fmt(b.armor);
+  $('phaseTag').textContent=phaseName(b); $('bossArt').src=makeBossArt(b); $('bossArt').alt=b.name;
+}
+
+function calculate(){
+  const b=currentBoss(), level=num('level')||70, base=num('baseArmor'), debuffs=computeDebuffs(), personal=personalArp();
+  const armorRaidRaw=base-debuffs.total, armorRaid=Math.max(0,armorRaidRaw), armorFinal=Math.max(0,armorRaid-personal.total);
+  const dmgBase=damageMult(base,level), dmgRaid=damageMult(armorRaid,level), dmgFinal=damageMult(armorFinal,level);
+  const mitRaid=mitigation(armorRaid,level), mitFinal=mitigation(armorFinal,level);
+  const personalGain=dmgRaid>0?dmgFinal/dmgRaid-1:0, raidGain=dmgBase>0?dmgRaid/dmgBase-1:0, totalGain=dmgBase>0?dmgFinal/dmgBase-1:0;
+  const currentDps=num('dps'), newDps=currentDps*(1+personalGain), delta=newDps-currentDps;
+  const usefulPersonal=Math.min(personal.total,armorRaid), wastedPersonal=Math.max(0,personal.total-armorRaid), wastedTotal=Math.max(0,debuffs.total+personal.total-base), arpToCap=Math.max(0,armorRaid);
+
+  $('raidArmor').textContent=fmt(armorRaid);
+  $('raidMit').textContent=`${pct(mitRaid)} ${T('mitigation')} · ${T('damage')} x${fixed(dmgRaid,4)}`;
+  $('finalArmor').textContent=fmt(armorFinal);
+  $('finalMit').textContent=`${pct(mitFinal)} ${T('mitigation')} · ${T('damage')} x${fixed(dmgFinal,4)}`;
+  $('personalGain').textContent=signedPct(personalGain);
+  $('raidGain').textContent=signedPct(raidGain);
+  $('totalGain').textContent=signedPct(totalGain);
+  $('newDps').textContent=fmt(newDps);
+  $('dpsDelta').textContent=TR(T('dpsDelta'),{delta:fmt(delta),base:fmt(currentDps)});
+  $('usefulArp').textContent=fmt(usefulPersonal);
+  $('wastedArp').textContent=TR(T('wastedPersonal'),{value:fmt(wastedPersonal)});
+  $('arpToCap').textContent=fmt(arpToCap);
+
+  let notice='';
+  if(base===0)notice=T('noticeZeroArmor');
+  else if(personal.total===0&&debuffs.total>0)notice=TR(T('noticeNoArp'),{gain:signedPct(raidGain)});
+  else if(wastedPersonal>0)notice=TR(T('noticeOvercap'),{value:fmt(wastedPersonal)});
+  else notice=T('noticeUseful');
+  if(base!==0&&armorRaidRaw<0)notice=T('noticeRaidZero');
+  if(debuffs.sunderRed>0&&debuffs.exposeRed>0)notice+=TR(T('noticeNoStack'),{source:debuffs.mainSource});
+  $('capNotice').textContent=notice;
+
+  const mainInfo=[`<span class="badge">${T('mainDebuffEffective')}: ${debuffs.mainSource} (${debuffs.mainRed>0?'-'+debuffs.mainRed:'0'})</span>`];
+  if(debuffs.sunderRed>0&&debuffs.exposeRed>0){mainInfo.push(`<span class="badge">${T('selectedSunder')}: -${debuffs.sunderRed}</span>`);mainInfo.push(`<span class="badge">${T('selectedExpose')}: -${debuffs.exposeRed}</span>`)}
+  $('mainDebuffInfo').innerHTML=mainInfo.join('');
+
+  const badges=[`<span class="badge">${esc(b.name)}</span>`];
+  debuffs.active.forEach(a=>badges.push(`<span class="badge">${esc(a)}</span>`)); personal.active.forEach(a=>badges.push(`<span class="badge">${esc(a)}</span>`));
+  if(!debuffs.active.length)badges.push(`<span class="badge">${T('noArmorDebuffs')}</span>`);
+  if(!personal.active.length)badges.push(`<span class="badge">${T('noPersonalArp')}</span>`);
+  $('activeBadges').innerHTML=badges.join('');
+
+  const vars={level,k:fixed(kForLevel(level),1),base:fmt(base),stacks:debuffs.sunderStacks,sunder:fmt(debuffs.sunderRed),expose:fmt(debuffs.exposeRed),mainSource:debuffs.mainSource,mainRed:fmt(debuffs.mainRed),extra:fmt(debuffs.extra),raidRed:fmt(debuffs.total),raidArmor:fmt(armorRaid),personal:fmt(personal.total),finalArmor:fmt(armorFinal),dmgBase:pct(dmgBase),dmgRaid:pct(dmgRaid),dmgFinal:pct(dmgFinal),dmgFinalN:fixed(dmgFinal,6),dmgRaidN:fixed(dmgRaid,6),dmgBaseN:fixed(dmgBase,6),personalGain:signedPct(personalGain),totalGain:signedPct(totalGain),wastedTotal:fmt(wastedTotal)};
+  $('mathDetail').innerHTML=T('math').map(line=>TR(line,vars)).join('<br>');
+  updateBossMeta(b);
+}
+
+function updateStarButton(){
+  const btn=$('starRepoBtn');
+  const host=window.location.hostname;
+  const parts=window.location.pathname.split('/').filter(Boolean);
+  let repoUrl='https://github.com/TU_USUARIO/TU_REPO';
+  if(host.endsWith('.github.io')){
+    const owner=host.replace('.github.io','');
+    const repo=parts[0] || owner + '.github.io';
+    repoUrl=`https://github.com/${owner}/${repo}`;
+  }
+  btn.href=repoUrl;
+}
+
+function init(){
+  $('lang').value=lang;
+  buildStatic();
+  $('boss').value='0'; $('baseArmor').value=bosses[0].armor; updateBossMeta(bosses[0]); calculate();
+
+  $('lang').addEventListener('change',()=>{lang=$('lang').value;localStorage.setItem('ldpArmorLang',lang);buildStatic();calculate()});
+  $('boss').addEventListener('change',()=>{const b=currentBoss();$('baseArmor').value=b.armor;updateBossMeta(b);calculate()});
+  document.querySelectorAll('input,select').forEach(el=>{if(el.id!=='lang'&&el.id!=='boss')el.addEventListener('input',calculate)});
+  document.querySelectorAll('input[type=checkbox],select').forEach(el=>{if(el.id!=='lang'&&el.id!=='boss')el.addEventListener('change',calculate)});
+  document.querySelectorAll('[data-arp]').forEach(btn=>btn.addEventListener('click',()=>{$('gearArp').value=num('gearArp')+Number(btn.dataset.arp);calculate()}));
+  $('resetArp').addEventListener('click',()=>{$('gearArp').value=0;$('procArp').value=0;$('executioner').checked=false;$('wsc').checked=false;calculate()});
+}
+init();
+</script>
+</body>
+</html>
