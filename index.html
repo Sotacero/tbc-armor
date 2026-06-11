@@ -29,6 +29,10 @@
     .langBox{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(213,156,255,.16);border-radius:999px;background:rgba(255,255,255,.035)}
     .langBox label{margin:0;color:var(--muted);font-size:.84rem}
     .langBox select{width:auto;min-width:130px;border-radius:999px;padding:8px 10px}
+    .topActions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+    .starBtn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:900;border:1px solid rgba(213,156,255,.25);border-radius:999px;padding:10px 13px;background:linear-gradient(180deg,rgba(178,76,255,.38),rgba(127,41,218,.28));box-shadow:0 0 0 1px rgba(255,255,255,.05) inset,0 10px 30px rgba(178,76,255,.14)}
+    .starBtn:hover{filter:brightness(1.12);box-shadow:0 0 0 3px rgba(178,76,255,.16),0 10px 30px rgba(178,76,255,.2)}
+    .starHint{font-size:.78rem;color:var(--muted);text-align:right;margin-top:5px}
     .layout{display:grid;grid-template-columns:1fr;gap:16px}
     @media(min-width:980px){.layout{grid-template-columns:430px 1fr}}
     .card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012)),var(--panel);border:1px solid rgba(213,156,255,.12);border-radius:18px;padding:16px;box-shadow:0 18px 60px rgba(0,0,0,.32)}
@@ -84,12 +88,18 @@
           <div class="brand">Leyendas del Purgatorio</div>
           <h1>TBC Armor Theorycraft</h1>
         </div>
-        <div class="langBox">
-          <label id="langLabel" for="lang">Idioma</label>
-          <select id="lang">
-            <option value="es">Español</option>
-            <option value="en">English</option>
-          </select>
+        <div class="topActions">
+          <div>
+            <a class="starBtn" id="starRepoBtn" href="#" target="_blank" rel="noopener noreferrer">⭐ Star GitHub</a>
+            <div class="starHint" id="starHint">Abre el repo para dejar una estrella</div>
+          </div>
+          <div class="langBox">
+            <label id="langLabel" for="lang">Idioma</label>
+            <select id="lang">
+              <option value="es">Español</option>
+              <option value="en">English</option>
+            </select>
+          </div>
         </div>
       </div>
       <p class="sub" id="heroSub"></p>
@@ -202,7 +212,7 @@ const I18N = {
     totalGainMetricLabel:'Ganancia total', totalGainSub:'de sin debuffs a setup completo',
     usefulArpMetricLabel:'ArP personal útil', arpToCapMetricLabel:'ArP para cap personal', arpToCapSub:'hasta llevar tu objetivo a 0 armor',
     mathTitle:'Detalle matemático', bossTableTitle:'Tabla de bosses usada', footerNote:'La tarjeta visual del boss va integrada en el HTML. Puedes subir este archivo como index.html a GitHub Pages.',
-    thPhase:'Fase', thRaid:'Raid', thBoss:'Boss', thArmor:'Armor', thBaseMit:'Mitigación base', resetArp:'Reset ArP',
+    thPhase:'Fase', thRaid:'Raid', thBoss:'Boss', thArmor:'Armor', thBaseMit:'Mitigación base', resetArp:'Reset ArP', starBtn:'⭐ Dar estrella', starHint:'Abre el repo en GitHub para dejar una estrella',
     sunderOptions:['0 stacks','1 stack (-520)','2 stacks (-1040)','3 stacks (-1560)','4 stacks (-2080)','5 stacks (-2600)'],
     exposeOptions:['Sin Expose','Expose normal (-2050)','Improved Expose (-3075)'],
     phase2:'Fase 2', phase3:'Fase 3', mitigation:'mitigación', damage:'daño', noSunderExpose:'Sin Sunder / Expose',
@@ -250,7 +260,7 @@ const I18N = {
     totalGainMetricLabel:'Total gain', totalGainSub:'from no debuffs to full setup',
     usefulArpMetricLabel:'Useful personal ArP', arpToCapMetricLabel:'Personal ArP to cap', arpToCapSub:'until your target reaches 0 armor',
     mathTitle:'Math details', bossTableTitle:'Boss table used', footerNote:'The boss visual card is embedded in the HTML. You can upload this file as index.html to GitHub Pages.',
-    thPhase:'Phase', thRaid:'Raid', thBoss:'Boss', thArmor:'Armor', thBaseMit:'Base mitigation', resetArp:'Reset ArP',
+    thPhase:'Phase', thRaid:'Raid', thBoss:'Boss', thArmor:'Armor', thBaseMit:'Base mitigation', resetArp:'Reset ArP', starBtn:'⭐ Star repo', starHint:'Open the GitHub repo to leave a star',
     sunderOptions:['0 stacks','1 stack (-520)','2 stacks (-1040)','3 stacks (-1560)','4 stacks (-2080)','5 stacks (-2600)'],
     exposeOptions:['No Expose','Normal Expose (-2050)','Improved Expose (-3075)'],
     phase2:'Phase 2', phase3:'Phase 3', mitigation:'mitigation', damage:'damage', noSunderExpose:'No Sunder / Expose',
@@ -333,7 +343,7 @@ function phaseName(b){return T(b.phase)}
 function buildStatic(){
   const ids=['langLabel','heroSub','configTitle','bossPresetLabel','baseArmorLabel','levelLabel','armorDebuffsTitle','sunderLabel','exposeLabel','stackHint','corLabel','ffLabel','anniLabel','customDebuffLabel','personalArpTitle','gearArpLabel','procArpLabel','executionerLabel','wscLabel','dpsLabel','bossMetaLabel','raidMetaLabel','armorMetaLabel','activeDebuffsLabel','resultTitle','raidArmorMetricLabel','finalArmorMetricLabel','personalGainMetricLabel','personalGainSub','newDpsMetricLabel','raidGainMetricLabel','raidGainSub','totalGainMetricLabel','totalGainSub','usefulArpMetricLabel','arpToCapMetricLabel','arpToCapSub','mathTitle','bossTableTitle','footerNote','thPhase','thRaid','thBoss','thArmor','thBaseMit'];
   ids.forEach(id=>{$(id).textContent=T(id)});
-  $('resetArp').textContent=T('resetArp');
+  $('resetArp').textContent=T('resetArp'); $('starRepoBtn').textContent=T('starBtn'); $('starHint').textContent=T('starHint'); updateStarButton();
   document.documentElement.lang=lang;
   buildSunderOptions();
   buildExposeOptions();
@@ -466,6 +476,19 @@ function calculate(){
   const vars={level,k:fixed(kForLevel(level),1),base:fmt(base),stacks:debuffs.sunderStacks,sunder:fmt(debuffs.sunderRed),expose:fmt(debuffs.exposeRed),mainSource:debuffs.mainSource,mainRed:fmt(debuffs.mainRed),extra:fmt(debuffs.extra),raidRed:fmt(debuffs.total),raidArmor:fmt(armorRaid),personal:fmt(personal.total),finalArmor:fmt(armorFinal),dmgBase:pct(dmgBase),dmgRaid:pct(dmgRaid),dmgFinal:pct(dmgFinal),dmgFinalN:fixed(dmgFinal,6),dmgRaidN:fixed(dmgRaid,6),dmgBaseN:fixed(dmgBase,6),personalGain:signedPct(personalGain),totalGain:signedPct(totalGain),wastedTotal:fmt(wastedTotal)};
   $('mathDetail').innerHTML=T('math').map(line=>TR(line,vars)).join('<br>');
   updateBossMeta(b);
+}
+
+function updateStarButton(){
+  const btn=$('starRepoBtn');
+  const host=window.location.hostname;
+  const parts=window.location.pathname.split('/').filter(Boolean);
+  let repoUrl='https://github.com/TU_USUARIO/TU_REPO';
+  if(host.endsWith('.github.io')){
+    const owner=host.replace('.github.io','');
+    const repo=parts[0] || owner + '.github.io';
+    repoUrl=`https://github.com/${owner}/${repo}`;
+  }
+  btn.href=repoUrl;
 }
 
 function init(){
